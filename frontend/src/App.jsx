@@ -1,0 +1,53 @@
+import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import { ClipboardList, Layers3 } from "lucide-react";
+import Navbar from "./components/Navbar";
+import ProtectedRoute from "./components/ProtectedRoute";
+import ShopPage from "./pages/ShopPage";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import CartPage from "./pages/CartPage";
+import CheckoutPage from "./pages/CheckoutPage";
+import OrdersPage from "./pages/OrdersPage";
+import OrderDetailPage from "./pages/OrderDetailPage";
+import AdminOrdersPage from "./pages/AdminOrdersPage";
+import AdminProductsPage from "./pages/AdminProductsPage";
+import RetryPaymentPage from "./pages/RetryPaymentPage";
+
+function AdminShell({ children }) {
+  return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-sidebar-label">Workspace</div><NavLink to="/admin/orders"><ClipboardList size={17} />Orders</NavLink><NavLink to="/admin/products"><Layers3 size={17} />Products</NavLink><div className="sidebar-bottom"><span>FORM & FIELD</span><small>Store administration</small></div></aside><div className="admin-main">{children}</div></div>;
+}
+
+function AdminOrders() {
+  return <AdminShell><AdminOrdersPage /></AdminShell>;
+}
+
+function AdminProducts() {
+  return <AdminShell><AdminProductsPage /></AdminShell>;
+}
+
+function Footer() {
+  return <footer className="site-footer"><div className="page-shell footer-inner"><span className="footer-brand">form<span>&</span>field</span><span>Everyday, considered. © {new Date().getFullYear()}</span><span>Made for the long run.</span></div></footer>;
+}
+
+export default function App() {
+  return (
+    <>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<ShopPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
+        <Route path="/my-orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
+        <Route path="/orders/:id" element={<ProtectedRoute><OrderDetailPage /></ProtectedRoute>} />
+        <Route path="/orders/:id/payment" element={<ProtectedRoute><RetryPaymentPage /></ProtectedRoute>} />
+        <Route path="/admin" element={<Navigate to="/admin/orders" replace />} />
+        <Route path="/admin/orders" element={<ProtectedRoute admin><AdminOrders /></ProtectedRoute>} />
+        <Route path="/admin/products" element={<ProtectedRoute admin><AdminProducts /></ProtectedRoute>} />
+        <Route path="*" element={<main className="page-shell content-page"><div className="error-card"><p className="eyebrow">A little detour</p><h1>That page isn’t here.</h1><a className="button button-dark" href="/">Back to the shop</a></div></main>} />
+      </Routes>
+      <Footer />
+    </>
+  );
+}

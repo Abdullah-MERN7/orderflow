@@ -1,0 +1,36 @@
+import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
+import { useState } from "react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useToast } from "../context/ToastContext";
+
+const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
+const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
+
+function RetryForm({ orderId }) {
+  const stripe = useStripe();
+  const elements = useElements();
+  const { notify } = useToast();
+  const [busy, setBusy] = useState(false);
+  const [search] = useSearchParams();
+  const submit = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    const { error } = await stripe.confirmPayment({
+      elements,
+      confirmParams: { return_url: `${window.location.origin}/orders/${orderId}?payment=success` },
+    });
+    if (error) notify(error.message || "Payment could not be completed.", "error");
+    setBusy(false);
+  };
+  return <form className="stripe-form" onSubmit={submit}><PaymentElement /><button className="button button-dark button-wide" disabled={!stripe || busy}>{busy ? "Confirming…" : "Pay securely"}<ShieldCheck size={16} /></button><input type="hidden" value={search.get("clientSecret") || ""} readOnly /></form>;
+}
+
+export default function RetryPaymentPage() {
+  const { id } = useParams();
+  const [search] = useSearchParams();
+  const clientSecret = search.get("clientSecret");
+  if (!clientSecret || !stripePromise) return <main className="page-shell content-page"><div className="error-card"><h2>Payment session unavailable.</h2><Link className="text-link" to={`/orders/${id}`}>Return to your order</Link></div></main>;
+  return <main className="page-shell content-page"><Link className="back-link" to={`/orders/${id}`}><ArrowLeft size={15} /> Back to your order</Link><section className="retry-card"><p className="eyebrow">Complete your order</p><h1>Retry payment</h1><p>Enter your card details to securely finish your payment.</p><Elements stripe={stripePromise} options={{ clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#293d70", borderRadius: "8px" } } }}><RetryForm orderId={id} /></Elements></section></main>;
+}
