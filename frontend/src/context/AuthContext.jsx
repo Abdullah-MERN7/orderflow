@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import api from "../api/axios";
 
 const AuthContext = createContext(null);
@@ -16,6 +16,12 @@ function readUser() {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(readUser);
+
+  useEffect(() => {
+    const handleUnauthorized = () => setUser(null);
+    window.addEventListener("orderflow:unauthorized", handleUnauthorized);
+    return () => window.removeEventListener("orderflow:unauthorized", handleUnauthorized);
+  }, []);
 
   const saveSession = (data) => {
     const nextUser = {

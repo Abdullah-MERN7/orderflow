@@ -1,11 +1,7 @@
-import dotenv from "dotenv";
+import "dotenv/config";
 import passport from "./src/config/passport.js";
 import app from "./src/app.js";
 import { connectDB } from "./src/config/db.js";
-
-dotenv.config({
-  path: "./.env",
-});
 
 const PORT = process.env.PORT || 4001;
 

@@ -16,6 +16,7 @@ function RetryForm({ orderId }) {
   const [search] = useSearchParams();
   const submit = async (event) => {
     event.preventDefault();
+    if (!stripe || !elements) return;
     setBusy(true);
     const { error } = await stripe.confirmPayment({
       elements,

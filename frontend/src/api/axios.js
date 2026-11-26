@@ -11,4 +11,17 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      localStorage.removeItem("orderflow_user");
+      localStorage.removeItem("orderflow_token");
+      localStorage.removeItem("orderflow_refresh_token");
+      window.dispatchEvent(new CustomEvent("orderflow:unauthorized"));
+    }
+    return Promise.reject(error);
+  },
+);
+
 export default api;

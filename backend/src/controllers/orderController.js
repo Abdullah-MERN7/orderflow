@@ -22,7 +22,7 @@ export const createOrder = async (req, res) => {
     let itemsPrice = 0;
     const verifiedItems = [];
 
-    // Stock verification & deduction
+    // Stock verification and deduction
     for (const item of orderItems) {
       const product = dbProducts.find((p) => p._id.toString() === item.product);
 
@@ -259,7 +259,7 @@ export const createPaymentIntent = async (req, res) => {
       });
     }
 
-    if (order.paymentStatus === "Paid") {
+    if (order.paymentStatus === "Completed") {
       return res
         .status(400)
         .json({ success: false, message: "Order is already paid" });

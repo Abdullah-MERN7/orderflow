@@ -68,7 +68,7 @@ export default function ShopPage() {
           <span>Considered by design</span><i />
           <span>Made for everyday</span><i />
           <span>Better, not more</span><i />
-          <span>Free shipping over $5,000</span>
+          <span>Free shipping over $1,000</span>
         </div>
       </section>
 

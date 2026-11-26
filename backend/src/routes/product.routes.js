@@ -16,6 +16,8 @@ const router = express.Router();
 
 router.post(
   "/",
+  authenticate,
+  authorize("admin"),
   validate(createProductSchema),
   createProductController
 );
@@ -27,6 +29,8 @@ router.get(
 );
 router.patch(
   "/:id",
+  authenticate,
+  authorize("admin"),
   validate(updateProductSchema),
   updateProductController
 );
