@@ -15,7 +15,7 @@ export default function RegisterPage() {
     setBusy(true);
     try {
       await register(form);
-      notify("Your account is ready. Welcome to Form & Field.");
+      notify("Your account is ready. Welcome to NexMart Store.");
       navigate("/");
     } catch (error) {
       notify(error.response?.data?.message || "We couldn’t create your account.", "error");

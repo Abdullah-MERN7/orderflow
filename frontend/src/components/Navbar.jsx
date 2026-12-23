@@ -30,8 +30,8 @@ export default function Navbar() {
       <div className="topline">A little more considered. Complimentary shipping over $5,000.</div>
       <nav className="navbar page-shell" aria-label="Main navigation">
         <Link className="brand" to="/" onClick={close}>
-          <span className="brand-mark">f.</span>
-          <span>form<span className="brand-amp">&</span>field</span>
+          <span className="brand-mark">N.</span>
+          <span>NexMart <span className="brand-amp">Store</span></span>
         </Link>
         <div className={`nav-content${open ? " nav-open" : ""}`}>
           <div className="nav-links">

@@ -14,7 +14,7 @@ import AdminProductsPage from "./pages/AdminProductsPage";
 import RetryPaymentPage from "./pages/RetryPaymentPage";
 
 function AdminShell({ children }) {
-  return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-sidebar-label">Workspace</div><NavLink to="/admin/orders"><ClipboardList size={17} />Orders</NavLink><NavLink to="/admin/products"><Layers3 size={17} />Products</NavLink><div className="sidebar-bottom"><span>FORM & FIELD</span><small>Store administration</small></div></aside><div className="admin-main">{children}</div></div>;
+  return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-sidebar-label">Workspace</div><NavLink to="/admin/orders"><ClipboardList size={17} />Orders</NavLink><NavLink to="/admin/products"><Layers3 size={17} />Products</NavLink><div className="sidebar-bottom"><span>NEXMART STORE</span><small>Store administration</small></div></aside><div className="admin-main">{children}</div></div>;
 }
 
 function AdminOrders() {
@@ -26,7 +26,7 @@ function AdminProducts() {
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="page-shell footer-inner"><span className="footer-brand">form<span>&</span>field</span><span>Everyday, considered. © {new Date().getFullYear()}</span><span>Made for the long run.</span></div></footer>;
+  return <footer className="site-footer"><div className="page-shell footer-inner"><span className="footer-brand">NexMart Store</span><span>Everyday, considered. © {new Date().getFullYear()}</span><span>Made for the long run.</span></div></footer>;
 }
 
 export default function App() {
