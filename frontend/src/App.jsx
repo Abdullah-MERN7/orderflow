@@ -14,6 +14,7 @@ import AdminProductsPage from "./pages/AdminProductsPage";
 import RetryPaymentPage from "./pages/RetryPaymentPage";
 import ProductsPage from "./pages/ProductsPage";
 import ProductDetailPage from "./pages/ProductDetailPage";
+import OAuthCallbackPage from "./pages/OAuthCallbackPage";
 
 function AdminShell({ children }) {
   return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-sidebar-label">Workspace</div><NavLink to="/admin/orders"><ClipboardList size={17} />Orders</NavLink><NavLink to="/admin/products"><Layers3 size={17} />Products</NavLink><div className="sidebar-bottom"><span>NEXMART STORE</span><small>Store administration</small></div></aside><div className="admin-main">{children}</div></div>;
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/oauth/callback" element={<OAuthCallbackPage />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
         <Route path="/my-orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />

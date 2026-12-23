@@ -235,17 +235,16 @@ export const googleCallbackController = async (req, res) => {
       expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     });
 
-    return res.status(200).json({
-      success: true,
-      data: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        accessToken,
-        refreshToken,
-      },
+    const frontendUrl = (process.env.FRONTEND_URL || "https://nexmart-store.vercel.app").replace(/\/+$/, "");
+    const params = new URLSearchParams({
+      id: user._id.toString(),
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      accessToken,
+      refreshToken,
     });
+    return res.redirect(`${frontendUrl}/oauth/callback?${params.toString()}`);
   } catch (error) {
     console.log("GOOGLE ERROR:", error);
 
@@ -306,17 +305,16 @@ export const githubCallbackController = async (req, res) => {
       expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     });
 
-    return res.status(200).json({
-      success: true,
-      data: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-        accessToken,
-        refreshToken,
-      },
+    const frontendUrl = (process.env.FRONTEND_URL || "https://nexmart-store.vercel.app").replace(/\/+$/, "");
+    const params = new URLSearchParams({
+      id: user._id.toString(),
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      accessToken,
+      refreshToken,
     });
+    return res.redirect(`${frontendUrl}/oauth/callback?${params.toString()}`);
   } catch (error) {
     console.log("GITHUB ERROR:", error);
 

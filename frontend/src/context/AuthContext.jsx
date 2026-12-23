@@ -60,7 +60,7 @@ export function AuthProvider({ children }) {
   };
 
   const value = useMemo(
-    () => ({ user, login, register, logout }),
+    () => ({ user, login, register, logout, saveSession }),
     [user],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

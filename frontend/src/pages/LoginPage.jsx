@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowRight, Github, LockKeyhole } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
@@ -34,6 +34,15 @@ export default function LoginPage() {
           <label>Password<input type="password" autoComplete="current-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required /></label>
           <button className="button button-dark button-wide" disabled={busy}>{busy ? "Signing in…" : "Sign in"}<ArrowRight size={16} /></button>
         </form>
+        <div className="oauth-divider"><span>or continue with</span></div>
+        <div className="oauth-actions">
+          <a className="oauth-button" href={`${import.meta.env.VITE_API_BASE_URL || "http://localhost:4001/api"}/auth/google`}>
+            <span className="google-mark">G</span> Google
+          </a>
+          <a className="oauth-button" href={`${import.meta.env.VITE_API_BASE_URL || "http://localhost:4001/api"}/auth/github`}>
+            <Github size={17} /> GitHub
+          </a>
+        </div>
         <p className="auth-switch">New around here? <Link to="/register">Create an account</Link></p>
       </div>
     </main>
