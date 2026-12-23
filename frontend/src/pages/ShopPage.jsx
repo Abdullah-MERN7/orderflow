@@ -52,7 +52,13 @@ export default function ShopPage() {
           <div className="eyebrow"><span className="eyebrow-line" />Objects for the everyday</div>
           <h1>Good things,<br /><em>thoughtfully</em> made.</h1>
           <p>Everyday essentials with a little more intention. Made to be used, loved, and kept.</p>
-          <a className="button button-dark" href="#collection">Explore the collection <ArrowRight size={16} /></a>
+          <button
+            className="button button-dark"
+            type="button"
+            onClick={() => document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            Explore the collection <ArrowRight size={16} />
+          </button>
           <div className="hero-note"><Sparkles size={14} /> Small things. Better days.</div>
         </div>
         <div className="hero-art">
