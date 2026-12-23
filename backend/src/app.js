@@ -8,15 +8,21 @@ import orderRoutes from "./routes/order.routes.js";
 
 const app = express();
 
+const normalizeOrigin = (value) =>
+  value?.trim().replace(/\/+$/, "");
+
 const allowedOrigins = [
   "http://localhost:5173",
-  process.env.FRONTEND_URL,
-].filter(Boolean);
+  ...(process.env.FRONTEND_URL
+    ?.split(",")
+    .map(normalizeOrigin)
+    .filter(Boolean) || []),
+];
 
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
         callback(null, true);
         return;
       }
