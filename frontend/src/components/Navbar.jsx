@@ -45,7 +45,7 @@ export default function Navbar() {
         </Link>
         <div className={`nav-content${open ? " nav-open" : ""}`}>
           <div className="nav-links">
-            <NavLink className={navClass} to="/" onClick={close}>Shop</NavLink>
+            <NavLink className={navClass} to="/products" onClick={close}>Products</NavLink>
             {user && <NavLink className={navClass} to="/my-orders" onClick={close}>My orders</NavLink>}
             {user?.role === "admin" && <NavLink className={navClass} to="/admin/orders" onClick={close}>Admin</NavLink>}
           </div>

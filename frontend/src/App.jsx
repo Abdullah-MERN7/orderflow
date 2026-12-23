@@ -12,6 +12,8 @@ import OrderDetailPage from "./pages/OrderDetailPage";
 import AdminOrdersPage from "./pages/AdminOrdersPage";
 import AdminProductsPage from "./pages/AdminProductsPage";
 import RetryPaymentPage from "./pages/RetryPaymentPage";
+import ProductsPage from "./pages/ProductsPage";
+import ProductDetailPage from "./pages/ProductDetailPage";
 
 function AdminShell({ children }) {
   return <div className="admin-shell"><aside className="admin-sidebar"><div className="admin-sidebar-label">Workspace</div><NavLink to="/admin/orders"><ClipboardList size={17} />Orders</NavLink><NavLink to="/admin/products"><Layers3 size={17} />Products</NavLink><div className="sidebar-bottom"><span>NEXMART STORE</span><small>Store administration</small></div></aside><div className="admin-main">{children}</div></div>;
@@ -35,6 +37,8 @@ export default function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<ShopPage />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:id" element={<ProductDetailPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/cart" element={<CartPage />} />

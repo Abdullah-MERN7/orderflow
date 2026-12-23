@@ -18,18 +18,19 @@ export function CartProvider({ children }) {
     localStorage.setItem(CART_KEY, JSON.stringify(next));
   };
 
-  const addItem = (product) => {
+  const addItem = (product, amount = 1) => {
     if (!product?._id || product.stock < 1) return false;
     const existing = items.find((item) => item.product._id === product._id);
+    const requestedAmount = Math.max(1, Math.floor(Number(amount) || 1));
     if (existing && existing.quantity >= product.stock) return false;
     update(
       existing
         ? items.map((item) =>
             item.product._id === product._id
-              ? { ...item, product, quantity: Math.min(item.quantity + 1, product.stock) }
+              ? { ...item, product, quantity: Math.min(item.quantity + requestedAmount, product.stock) }
               : item,
           )
-        : [...items, { product, quantity: 1 }],
+        : [...items, { product, quantity: Math.min(requestedAmount, product.stock) }],
     );
     return true;
   };

@@ -24,7 +24,6 @@ router.post(
 router.get("/", getProductsController);
 router.get(
   "/:id",
-  authenticate,
   getProductByIdController
 );
 router.patch(

@@ -1,4 +1,5 @@
 import { ArrowUpRight, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
 
@@ -25,15 +26,12 @@ export default function ProductCard({ product, index = 0 }) {
   };
   return (
     <article className="product-card">
-      <div className="product-visual">
+      <Link className="product-visual" to={`/products/${product._id}`} aria-label={`View ${product.name}`}>
         <img src={productImage(product, index)} alt={product.name} loading="lazy" />
         <span className={`stock-pill${product.stock === 0 ? " stock-none" : ""}`}>
           <span className="stock-dot" />{product.stock > 0 ? "In stock" : "Out of stock"}
         </span>
-        <button className="quick-add" onClick={add} disabled={product.stock < 1} aria-label={`Add ${product.name} to bag`}>
-          <Plus size={19} />
-        </button>
-      </div>
+      </Link>
       <div className="product-info">
         <div><p className="product-category">{product.category || "Everyday object"}</p><h3>{product.name}</h3></div>
         <strong>${Number(product.price).toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong>
