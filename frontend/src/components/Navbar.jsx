@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, ShoppingBag, Sun, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
@@ -11,6 +11,16 @@ export default function Navbar() {
   const { notify } = useToast();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState(
+    () => localStorage.getItem("nexmart_theme") || "light",
+  );
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    setTheme(nextTheme);
+    localStorage.setItem("nexmart_theme", nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+  };
 
   const signOut = async () => {
     try {
@@ -27,7 +37,7 @@ export default function Navbar() {
   const navClass = ({ isActive }) => `nav-link${isActive ? " nav-link-active" : ""}`;
   return (
     <header className="site-header">
-      <div className="topline">A little more considered. Complimentary shipping over $5,000.</div>
+      <div className="topline">NexMart Drop. Complimentary shipping over $1,000.</div>
       <nav className="navbar page-shell" aria-label="Main navigation">
         <Link className="brand" to="/" onClick={close}>
           <span className="brand-mark">N.</span>
@@ -40,6 +50,15 @@ export default function Navbar() {
             {user?.role === "admin" && <NavLink className={navClass} to="/admin/orders" onClick={close}>Admin</NavLink>}
           </div>
           <div className="nav-actions">
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+              title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            >
+              {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
             {user ? (
               <>
                 <span className="nav-greeting">Hi, {user.name.split(" ")[0]}</span>

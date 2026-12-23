@@ -49,9 +49,9 @@ export default function ShopPage() {
     <main>
       <section className="hero page-shell">
         <div className="hero-copy">
-          <div className="eyebrow"><span className="eyebrow-line" />Objects for the everyday</div>
-          <h1>Good things,<br /><em>thoughtfully</em> made.</h1>
-          <p>Everyday essentials with a little more intention. Made to be used, loved, and kept.</p>
+          <div className="eyebrow"><span className="eyebrow-line" />NexMart / New drop</div>
+          <h1>Move in<br /><em>your own</em> direction.</h1>
+          <p>Fresh color, everyday comfort, and statement sneakers for wherever the day takes you.</p>
           <button
             className="button button-dark"
             type="button"
@@ -59,12 +59,12 @@ export default function ShopPage() {
           >
             Explore the collection <ArrowRight size={16} />
           </button>
-          <div className="hero-note"><Sparkles size={14} /> Small things. Better days.</div>
+          <div className="hero-note"><Sparkles size={14} /> New season. New energy.</div>
         </div>
         <div className="hero-art">
-          <div className="hero-image-wrap"><img src="https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=1300&q=90" alt="Carefully arranged home and lifestyle objects" /></div>
-          <div className="hero-sticker"><span>THE GOOD<br />EVERYDAY</span><span className="sticker-star">✳</span></div>
-          <div className="image-caption">A collection made for real life <span>— est. 2024</span></div>
+          <div className="hero-image-wrap"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1300&q=90" alt="Red and white sneakers" /></div>
+          <div className="hero-sticker"><span>NEW DROP<br />2026</span><span className="sticker-star">✳</span></div>
+          <div className="image-caption">Street-ready comfort <span>— move freely</span></div>
         </div>
         <div className="hero-index">01 <span>/</span> 04</div>
       </section>
@@ -80,8 +80,8 @@ export default function ShopPage() {
 
       <section className="collection page-shell" id="collection">
         <div className="section-heading">
-          <div><p className="eyebrow"><span className="eyebrow-line" />The collection</p><h2>Everyday, <em>elevated.</em></h2></div>
-          <p className="section-intro">Useful things, beautifully considered.<br />A few favorites for wherever life takes you.</p>
+          <div><p className="eyebrow"><span className="eyebrow-line" />The drop</p><h2>Find your <em>next pair.</em></h2></div>
+          <p className="section-intro">Fresh silhouettes, bold color and everyday comfort.<br />Built for the moves you make.</p>
         </div>
         <div className="collection-toolbar">
           <span>{products.length} considered essentials</span>
@@ -97,9 +97,9 @@ export default function ShopPage() {
         ) : <div className="no-products"><span>Nothing here just yet.</span><button onClick={() => setCategory("All")}>See everything <ChevronRight size={15} /></button></div>}
       </section>
       <section className="newsletter page-shell">
-        <div className="newsletter-symbol">f.</div>
-        <p>A little note from us</p><h2>Good things are<br /><em>worth slowing down for.</em></h2>
-        <span>Thank you for supporting a more thoughtful kind of everyday.</span>
+        <div className="newsletter-symbol">N.</div>
+        <p>The next move</p><h2>Drop in.<br /><em>Stand out.</em></h2>
+        <span>Thank you for choosing NexMart for every step.</span>
       </section>
     </main>
   );

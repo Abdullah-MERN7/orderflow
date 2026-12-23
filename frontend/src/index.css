@@ -587,3 +587,74 @@ body { color: #eeeee7; background: #151712; }
 @media (max-width: 650px) {
   .admin-sidebar { border-color: #35382f; background: #1b1e18; }
 }
+
+/* NexMart retail theme */
+:root,
+:root[data-theme="light"] {
+  --page-bg: #f3f3ef;
+  --surface: #ffffff;
+  --surface-soft: #e9ede8;
+  --text: #11130f;
+  --text-soft: #686b64;
+  --line-soft: #dfe1da;
+  --accent: #dfea50;
+  --accent-dark: #b9c52e;
+}
+
+:root[data-theme="dark"] {
+  --page-bg: #11130f;
+  --surface: #1a1d18;
+  --surface-soft: #242820;
+  --text: #f3f4ec;
+  --text-soft: #afb3a5;
+  --line-soft: #34382f;
+  --accent: #dfea50;
+  --accent-dark: #eef78a;
+}
+
+body { background: var(--page-bg); color: var(--text); }
+.topline { height: 34px; background: var(--accent); color: #15170f; font-size: 9px; letter-spacing: .11em; }
+.site-header { background: color-mix(in srgb, var(--surface) 94%, transparent); border-bottom: 1px solid var(--line-soft); }
+.brand { color: var(--text); letter-spacing: -.05em; }
+.brand-mark { width: 34px; height: 34px; border-radius: 2px; background: var(--accent); color: #11130f; }
+.brand-amp { color: var(--text); }
+.nav-link, .cart-nav, .nav-greeting { color: var(--text-soft); }
+.nav-link:hover, .nav-link-active, .cart-nav:hover { color: var(--text); }
+.cart-count, .stock-pill, .quick-add { background: var(--accent); color: #11130f; }
+.theme-toggle { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line-soft); border-radius: 50%; background: var(--surface); color: var(--text); }
+.hero { min-height: 620px; background: var(--surface); padding: 48px 30px 48px 52px; }
+.hero-copy { padding-left: 18px; }
+.hero h1 { max-width: 560px; color: var(--text); font-family: Impact, "Arial Narrow", sans-serif; font-weight: 700; letter-spacing: -.02em; text-transform: uppercase; }
+.hero h1 em { color: var(--text); }
+.hero-copy > p { color: var(--text-soft); }
+.button-dark { background: #11130f; color: #ffffff; border-radius: 2px; }
+.button-dark:hover:not(:disabled) { background: var(--accent-dark); color: #11130f; }
+.hero-art { padding: 0; }
+.hero-image-wrap { height: 520px; border-radius: 2px; }
+.hero-image-wrap img { object-position: center 62%; }
+.hero-sticker { right: -18px; top: 22px; border-radius: 0; background: var(--accent); color: #11130f; transform: rotate(2deg); }
+.promise-strip { background: var(--surface); border-color: var(--line-soft); }
+.collection { background: var(--page-bg); }
+.section-heading h2 { font-family: Impact, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+.section-intro, .collection-toolbar, .product-category, .product-description { color: var(--text-soft); }
+.collection-toolbar { border-color: var(--line-soft); }
+.filter-list button { text-transform: uppercase; letter-spacing: .08em; }
+.filter-list button:hover, .filter-list button.filter-active { background: var(--text); color: var(--surface); }
+.product-visual { aspect-ratio: .96; background: var(--surface-soft); border: 1px solid var(--line-soft); }
+.product-info h3 { color: var(--text); text-transform: uppercase; }
+.product-info > strong { color: var(--text); }
+.product-add-link { color: var(--text); border-color: var(--text); text-transform: uppercase; }
+.quick-add { border: 0; box-shadow: 0 5px 16px rgba(0,0,0,.12); }
+.newsletter { background: var(--surface-soft); }
+.newsletter h2 { font-family: Impact, "Arial Narrow", sans-serif; text-transform: uppercase; }
+.newsletter-symbol { background: var(--accent); color: #11130f; }
+.site-footer { background: var(--surface); border-color: var(--line-soft); }
+.footer-inner, .footer-brand { color: var(--text); }
+.content-page { background: var(--page-bg); }
+.no-products, .loading-state { color: var(--text-soft); }
+
+:root[data-theme="dark"] .hero,
+:root[data-theme="dark"] .promise-strip,
+:root[data-theme="dark"] .site-footer,
+:root[data-theme="dark"] .navbar { color: var(--text); }
+:root[data-theme="dark"] .button-outline { color: var(--text); background: var(--surface); border-color: var(--line-soft); }

@@ -7,6 +7,9 @@ import { CartProvider } from "./context/CartContext";
 import { ToastProvider } from "./context/ToastContext";
 import "./index.css";
 
+const savedTheme = localStorage.getItem("nexmart_theme") || "light";
+document.documentElement.dataset.theme = savedTheme;
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
