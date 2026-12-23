@@ -7,8 +7,10 @@ export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
   const dismiss = (id) => setToasts((current) => current.filter((toast) => toast.id !== id));
   const notify = (message, type = "success") => {
+    const duplicate = toasts.find((toast) => toast.message === message && toast.type === type);
+    if (duplicate) return;
     const id = `${Date.now()}-${Math.random()}`;
-    setToasts((current) => [...current, { id, message, type }]);
+    setToasts((current) => [...current.slice(-4), { id, message, type }]);
     window.setTimeout(() => dismiss(id), 4000);
   };
   const value = useMemo(() => ({ notify }), []);

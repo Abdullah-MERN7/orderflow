@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
@@ -8,8 +8,11 @@ export default function OAuthCallbackPage() {
   const navigate = useNavigate();
   const { saveSession } = useAuth();
   const { notify } = useToast();
+  const handled = useRef(false);
 
   useEffect(() => {
+    if (handled.current) return;
+    handled.current = true;
     const accessToken = search.get("accessToken");
     const refreshToken = search.get("refreshToken");
     if (!accessToken) {

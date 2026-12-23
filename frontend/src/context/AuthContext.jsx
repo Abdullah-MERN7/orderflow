@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import api from "../api/axios";
 
 const AuthContext = createContext(null);
@@ -23,7 +23,7 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener("orderflow:unauthorized", handleUnauthorized);
   }, []);
 
-  const saveSession = (data) => {
+  const saveSession = useCallback((data) => {
     const nextUser = {
       _id: data.id || data._id,
       name: data.name,
@@ -35,7 +35,7 @@ export function AuthProvider({ children }) {
     if (data.refreshToken) localStorage.setItem(REFRESH_KEY, data.refreshToken);
     setUser(nextUser);
     return nextUser;
-  };
+  }, []);
 
   const login = async (credentials) => {
     const { data } = await api.post("/auth/login", credentials);
@@ -61,7 +61,7 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(
     () => ({ user, login, register, logout, saveSession }),
-    [user],
+    [user, saveSession],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
