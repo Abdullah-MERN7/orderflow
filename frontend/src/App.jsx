@@ -29,7 +29,30 @@ function AdminProducts() {
 }
 
 function Footer() {
-  return <footer className="site-footer"><div className="page-shell footer-inner"><span className="footer-brand">NexMart Store</span><span>Everyday, considered. © {new Date().getFullYear()}</span><span>Made for the long run.</span></div></footer>;
+  return (
+    <footer className="site-footer" id="contact">
+      <div className="page-shell footer-grid">
+        <div>
+          <span className="footer-brand">NexMart Store</span>
+          <p>Everyday essentials, selected for real life.</p>
+        </div>
+        <nav aria-label="Customer support">
+          <strong>Customer care</strong>
+          <span>Contact support details coming soon</span>
+          <span id="delivery">Delivery information coming soon</span>
+          <span id="returns">Returns information coming soon</span>
+        </nav>
+        <div>
+          <strong>Store information</strong>
+          <p>Contact details and delivery information are being updated.</p>
+        </div>
+      </div>
+      <div className="page-shell footer-bottom">
+        <span>© {new Date().getFullYear()} NexMart Store</span>
+        <span>All rights reserved</span>
+      </div>
+    </footer>
+  );
 }
 
 export default function App() {
