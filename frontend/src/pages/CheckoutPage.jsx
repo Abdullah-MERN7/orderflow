@@ -23,12 +23,30 @@ function StripePaymentForm({ orderId }) {
     event.preventDefault();
     if (!stripe || !elements) return;
     setBusy(true);
-    const { error } = await stripe.confirmPayment({
-      elements,
-      confirmParams: { return_url: `${window.location.origin}/orders/${orderId}?payment=success` },
-    });
-    if (error) notify(error.message || "Payment could not be completed.", "error");
-    setBusy(false);
+    try {
+      const { error: submitError } = await elements.submit();
+      if (submitError) {
+        notify(submitError.message || "Please check the card details.", "error");
+        return;
+      }
+      const { error } = await stripe.confirmPayment({
+        elements,
+        confirmParams: {
+          return_url: `${window.location.origin}/orders/${orderId}?payment=success`,
+        },
+        redirect: "if_required",
+      });
+      if (error) {
+        notify(error.message || "Payment could not be completed.", "error");
+      } else {
+        notify("Payment completed. Your order is being updated.");
+        window.location.assign(`/orders/${orderId}?payment=success`);
+      }
+    } catch (error) {
+      notify(error?.message || "Payment could not be completed.", "error");
+    } finally {
+      setBusy(false);
+    }
   };
   return (
     <form className="stripe-form" onSubmit={submit}>
