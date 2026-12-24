@@ -92,7 +92,7 @@ export default function ShopPage() {
           </div>
           <div className="category-grid">
             {categories.map((category, index) => (
-              <Link className="category-card" to="/products" key={category}>
+              <Link className="category-card" to={`/products?category=${encodeURIComponent(category)}`} key={category}>
                 <span>0{index + 1}</span>
                 <strong>{category}</strong>
                 <ArrowRight size={17} />
