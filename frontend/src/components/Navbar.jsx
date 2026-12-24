@@ -73,6 +73,15 @@ export default function Navbar() {
             </Link>
           </div>
         </div>
+        <Link
+          className="mobile-cart-nav"
+          to="/cart"
+          onClick={close}
+          aria-label={`Cart, ${itemCount} items`}
+        >
+          <ShoppingBag size={19} strokeWidth={1.8} />
+          <span className="cart-count">{itemCount}</span>
+        </Link>
         <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>

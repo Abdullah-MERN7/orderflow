@@ -242,6 +242,12 @@ export const cancelOrder = async (req, res) => {
 
 export const createPaymentIntent = async (req, res) => {
   try {
+    if (!process.env.STRIPE_SECRET_KEY) {
+      return res.status(500).json({
+        success: false,
+        message: "Card payments are not configured on the server.",
+      });
+    }
     const { id } = req.params;
     const order = await Order.findById(id);
 

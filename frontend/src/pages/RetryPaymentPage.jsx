@@ -6,7 +6,11 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useToast } from "../context/ToastContext";
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
-const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
+const stripeConfigured =
+  typeof stripeKey === "string" &&
+  stripeKey.startsWith("pk_") &&
+  !stripeKey.includes("your_publishable_key");
+const stripePromise = stripeConfigured ? loadStripe(stripeKey) : null;
 
 function RetryForm({ orderId }) {
   const stripe = useStripe();

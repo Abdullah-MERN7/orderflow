@@ -12,7 +12,11 @@ import EmptyState from "../components/EmptyState";
 import Loading from "../components/Loading";
 
 const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
-const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
+const stripeConfigured =
+  typeof stripeKey === "string" &&
+  stripeKey.startsWith("pk_") &&
+  !stripeKey.includes("your_publishable_key");
+const stripePromise = stripeConfigured ? loadStripe(stripeKey) : null;
 
 function StripePaymentForm({ orderId }) {
   const stripe = useStripe();
@@ -74,7 +78,7 @@ export default function CheckoutPage() {
       navigate("/login", { state: { from: { pathname: "/checkout" } } });
       return;
     }
-    if (paymentMethod === "Card" && !stripePromise) {
+    if (paymentMethod === "Card" && (!stripeConfigured || !stripePromise)) {
       notify("Card payments are not configured. Please choose cash on delivery.", "error");
       return;
     }
@@ -97,7 +101,14 @@ export default function CheckoutPage() {
       setPayment({ clientSecret: intent.clientSecret, orderId: order._id });
       notify("Your order is ready. Complete payment securely below.");
     } catch (error) {
-      notify(error.response?.data?.message || error.message || "We couldn’t place your order.", "error");
+      const responseMessage = error.response?.data?.message;
+      if (responseMessage) {
+        notify(responseMessage, "error");
+      } else if (error.request) {
+        notify("Could not reach the payment service. Please try again.", "error");
+      } else {
+        notify(error.message || "We couldn’t place your order.", "error");
+      }
     } finally { setBusy(false); }
   };
 
