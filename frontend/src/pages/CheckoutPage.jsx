@@ -48,6 +48,7 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState("COD");
   const [busy, setBusy] = useState(false);
   const [payment, setPayment] = useState(null);
+  const stripeTheme = document.documentElement.dataset.theme === "dark" ? "night" : "stripe";
 
   const submit = async (event) => {
     event.preventDefault();
@@ -94,7 +95,7 @@ export default function CheckoutPage() {
           {payment ? (
             <>
               <div className="checkout-step payment-step"><span>02</span><div><h2>Payment details</h2><p>Enter your card details to complete your order.</p></div></div>
-              <Elements stripe={stripePromise} options={{ clientSecret: payment.clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#293d70", borderRadius: "8px" } } }}>
+              <Elements stripe={stripePromise} options={{ clientSecret: payment.clientSecret, appearance: { theme: stripeTheme, variables: { colorPrimary: "#dfea50", colorBackground: stripeTheme === "night" ? "#1a1d18" : "#ffffff", colorText: stripeTheme === "night" ? "#f3f4ec" : "#11130f", colorDanger: "#b84d48", borderRadius: "4px", fontFamily: "DM Sans, Arial, sans-serif" } } }}>
                 <StripePaymentForm orderId={payment.orderId} />
               </Elements>
             </>

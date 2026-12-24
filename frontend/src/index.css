@@ -783,6 +783,172 @@ body { color: #eeeee7; background: #151712; }
   .cart-nav span:not(.cart-count) { display: none; }
 }
 
+/* Checkout, bag and order surfaces */
+:root[data-theme="light"] .cart-item,
+:root[data-theme="light"] .cart-items,
+:root[data-theme="light"] .checkout-step,
+:root[data-theme="light"] .mini-order-list,
+:root[data-theme="light"] .detail-card-heading,
+:root[data-theme="light"] .detail-items,
+:root[data-theme="light"] .detail-item,
+:root[data-theme="light"] .detail-totals .summary-total,
+:root[data-theme="light"] .summary-total,
+:root[data-theme="light"] .orders-list,
+:root[data-theme="light"] .order-list-card,
+:root[data-theme="light"] .checkout-step,
+:root[data-theme="light"] .auth-switch { border-color: var(--line-soft); }
+
+:root[data-theme="light"] .order-summary,
+:root[data-theme="light"] .checkout-form-card,
+:root[data-theme="light"] .detail-card,
+:root[data-theme="light"] .retry-card,
+:root[data-theme="light"] .auth-card,
+:root[data-theme="light"] .error-card {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line-soft);
+  box-shadow: 0 14px 38px rgba(17, 19, 15, .05);
+}
+
+:root[data-theme="light"] .order-summary h2,
+:root[data-theme="light"] .checkout-step h2,
+:root[data-theme="light"] .detail-card-heading h2,
+:root[data-theme="light"] .cart-item-info h2,
+:root[data-theme="light"] .order-list-main strong,
+:root[data-theme="light"] .order-list-total,
+:root[data-theme="light"] .auth-card h1,
+:root[data-theme="light"] .retry-card h1,
+:root[data-theme="light"] .page-title-row h1,
+:root[data-theme="light"] .order-detail-heading h1 { color: var(--text); }
+
+:root[data-theme="light"] .summary-label,
+:root[data-theme="light"] .summary-row,
+:root[data-theme="light"] .checkout-step p,
+:root[data-theme="light"] .detail-card-heading p,
+:root[data-theme="light"] .address-card address,
+:root[data-theme="light"] .auth-subtitle,
+:root[data-theme="light"] .retry-card > p:not(.eyebrow),
+:root[data-theme="light"] .cart-item-info p,
+:root[data-theme="light"] .secure-note,
+:root[data-theme="light"] .mini-order-item small,
+:root[data-theme="light"] .detail-item > div:nth-child(2) span,
+:root[data-theme="light"] .detail-totals > div,
+:root[data-theme="light"] .order-number,
+:root[data-theme="light"] .order-list-main small { color: var(--text-soft); }
+
+:root[data-theme="light"] .address-fields input,
+:root[data-theme="light"] .form-stack input,
+:root[data-theme="light"] .form-stack textarea,
+:root[data-theme="light"] .form-row input {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line-soft);
+}
+
+:root[data-theme="light"] .address-fields input::placeholder,
+:root[data-theme="light"] .form-stack input::placeholder { color: #9a9d94; }
+
+:root[data-theme="light"] .checkout-step > span {
+  color: #11130f;
+  background: var(--accent);
+}
+
+:root[data-theme="light"] .payment-option {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line-soft);
+  border-radius: 4px;
+}
+
+:root[data-theme="light"] .payment-option.payment-selected {
+  background: var(--surface-soft);
+  border: 1px solid #aebc35;
+  box-shadow: 0 8px 22px rgba(17, 19, 15, .08);
+}
+
+:root[data-theme="light"] .payment-option strong { color: var(--text); }
+:root[data-theme="light"] .payment-option small { color: var(--text-soft); }
+:root[data-theme="light"] .payment-icon { color: #11130f; background: var(--accent); border-radius: 3px; }
+:root[data-theme="light"] .payment-selected .radio-dot { border-color: #11130f; }
+
+:root[data-theme="light"] .quantity-control {
+  background: var(--surface);
+  border-color: var(--line-soft);
+}
+
+:root[data-theme="light"] .quantity-control button {
+  color: var(--text);
+  background: var(--surface);
+  border-inline: 1px solid var(--line-soft);
+}
+
+:root[data-theme="light"] .shipping-note,
+:root[data-theme="light"] .inline-notice {
+  color: #665b35;
+  background: #f5f1d5;
+  border-color: #d4d986;
+}
+
+:root[data-theme="light"] .detail-item > strong,
+:root[data-theme="light"] .mini-order-item strong,
+:root[data-theme="light"] .mini-order-item > span,
+:root[data-theme="light"] .detail-item > div:nth-child(2) strong,
+:root[data-theme="light"] .summary-total strong,
+:root[data-theme="light"] .summary-total span { color: var(--text); }
+
+:root[data-theme="light"] .order-list-card:hover,
+:root[data-theme="light"] .payment-option:hover { background: var(--surface-soft); }
+
+:root[data-theme="dark"] .checkout-form-card,
+:root[data-theme="dark"] .order-summary,
+:root[data-theme="dark"] .detail-card,
+:root[data-theme="dark"] .retry-card,
+:root[data-theme="dark"] .auth-card,
+:root[data-theme="dark"] .error-card {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line-soft);
+}
+
+:root[data-theme="dark"] .address-fields input,
+:root[data-theme="dark"] .form-stack input,
+:root[data-theme="dark"] .form-stack textarea,
+:root[data-theme="dark"] .form-row input,
+:root[data-theme="dark"] .payment-option,
+:root[data-theme="dark"] .quantity-control,
+:root[data-theme="dark"] .quantity-control button {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line-soft);
+}
+
+:root[data-theme="dark"] .payment-option.payment-selected { background: var(--surface-soft); border-color: var(--accent); }
+
+@media (max-width: 650px) {
+  .checkout-layout,
+  .cart-layout,
+  .detail-layout { grid-template-columns: 1fr; gap: 18px; }
+  .checkout-form-card,
+  .order-summary,
+  .detail-card,
+  .retry-card,
+  .auth-card { padding: 18px 14px; }
+  .checkout-summary { position: static; }
+  .address-fields { grid-template-columns: 1fr; }
+  .address-fields .field-wide { grid-column: auto; }
+  .payment-options { gap: 8px; }
+  .payment-option { padding: 12px 10px; }
+  .mini-order-item { grid-template-columns: 44px 1fr auto; }
+  .mini-order-item img { width: 44px; height: 48px; }
+  .order-detail-heading,
+  .order-statuses { align-items: flex-start; }
+  .order-statuses { flex-wrap: wrap; }
+  .detail-totals { max-width: none; }
+  .cart-item { grid-template-columns: 68px 1fr; }
+  .cart-item-actions { grid-column: 1 / -1; width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
+  .cart-item > img { width: 68px; height: 76px; }
+}
+
 /* NexMart retail theme */
 :root,
 :root[data-theme="light"] {

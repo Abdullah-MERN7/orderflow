@@ -32,6 +32,7 @@ export default function RetryPaymentPage() {
   const { id } = useParams();
   const [search] = useSearchParams();
   const clientSecret = search.get("clientSecret");
+  const stripeTheme = document.documentElement.dataset.theme === "dark" ? "night" : "stripe";
   if (!clientSecret || !stripePromise) return <main className="page-shell content-page"><div className="error-card"><h2>Payment session unavailable.</h2><Link className="text-link" to={`/orders/${id}`}>Return to your order</Link></div></main>;
-  return <main className="page-shell content-page"><Link className="back-link" to={`/orders/${id}`}><ArrowLeft size={15} /> Back to your order</Link><section className="retry-card"><p className="eyebrow">Complete your order</p><h1>Retry payment</h1><p>Enter your card details to securely finish your payment.</p><Elements stripe={stripePromise} options={{ clientSecret, appearance: { theme: "stripe", variables: { colorPrimary: "#293d70", borderRadius: "8px" } } }}><RetryForm orderId={id} /></Elements></section></main>;
+  return <main className="page-shell content-page"><Link className="back-link" to={`/orders/${id}`}><ArrowLeft size={15} /> Back to your order</Link><section className="retry-card"><p className="eyebrow">Complete your order</p><h1>Retry payment</h1><p>Enter your card details to securely finish your payment.</p><Elements stripe={stripePromise} options={{ clientSecret, appearance: { theme: stripeTheme, variables: { colorPrimary: "#dfea50", colorBackground: stripeTheme === "night" ? "#1a1d18" : "#ffffff", colorText: stripeTheme === "night" ? "#f3f4ec" : "#11130f", colorDanger: "#b84d48", borderRadius: "4px", fontFamily: "DM Sans, Arial, sans-serif" } } }}><RetryForm orderId={id} /></Elements></section></main>;
 }
