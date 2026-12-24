@@ -1002,6 +1002,38 @@ body { color: #eeeee7; background: #151712; }
   .cart-item > img { width: 68px; height: 76px; }
 }
 
+@media (max-width: 650px) {
+  .navbar > .mobile-cart-nav {
+    display: grid !important;
+    position: relative !important;
+    z-index: 30;
+    width: 40px;
+    height: 44px;
+    margin: 0 2px 0 auto;
+    place-items: center;
+    color: var(--text);
+  }
+
+  .navbar > .mobile-menu {
+    display: grid !important;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    place-items: center;
+  }
+
+  .navbar > .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .navbar {
+    display: flex;
+    align-items: center;
+  }
+}
+
 /* NexMart retail theme */
 :root,
 :root[data-theme="light"] {
