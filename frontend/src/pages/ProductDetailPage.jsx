@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { ArrowLeft, Minus, Plus, ShoppingBag } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import api from "../api/axios";
-import Loading from "../components/Loading";
 import { productImage } from "../components/ProductCard";
 import { useCart } from "../context/CartContext";
 import { useToast } from "../context/ToastContext";
@@ -39,7 +38,19 @@ export default function ProductDetailPage() {
     notify(`${quantity} × ${product.name} added to your bag.`);
   };
 
-  if (loading) return <main className="page-shell content-page"><Loading label="Loading product" /></main>;
+  if (loading) return (
+    <main className="page-shell content-page product-detail-page">
+      <div className="detail-skeleton">
+        <span className="skeleton-block detail-skeleton-image" />
+        <div>
+          <span className="skeleton-block skeleton-line" />
+          <span className="skeleton-block skeleton-title" />
+          <span className="skeleton-block skeleton-line" />
+          <span className="skeleton-block skeleton-line short" />
+        </div>
+      </div>
+    </main>
+  );
   if (!product) return (
     <main className="page-shell content-page">
       <div className="error-card"><h1>Product not found.</h1><Link className="button button-dark" to="/products">Back to products</Link></div>

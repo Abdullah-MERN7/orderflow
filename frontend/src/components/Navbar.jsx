@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ArrowUpRight, Menu, Moon, ShoppingBag, Sun, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
@@ -14,6 +14,17 @@ export default function Navbar() {
   const [theme, setTheme] = useState(
     () => localStorage.getItem("nexmart_theme") || "light",
   );
+  const [badgeBump, setBadgeBump] = useState(false);
+  const previousCount = useRef(itemCount);
+
+  useEffect(() => {
+    if (previousCount.current !== itemCount) {
+      setBadgeBump(true);
+      const timeout = window.setTimeout(() => setBadgeBump(false), 220);
+      previousCount.current = itemCount;
+      return () => window.clearTimeout(timeout);
+    }
+  }, [itemCount]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : "light";
@@ -69,7 +80,7 @@ export default function Navbar() {
             )}
             <Link className="cart-nav" to="/cart" onClick={close} aria-label={`Cart, ${itemCount} items`}>
               <ShoppingBag size={18} strokeWidth={1.7} />
-              <span>Bag</span><span className="cart-count">{itemCount}</span>
+              <span>Bag</span>              <span className={`cart-count${badgeBump ? " bump" : ""}`}>{itemCount}</span>
             </Link>
           </div>
         </div>
@@ -80,7 +91,7 @@ export default function Navbar() {
           aria-label={`Cart, ${itemCount} items`}
         >
           <ShoppingBag size={19} strokeWidth={1.8} />
-          <span className="cart-count">{itemCount}</span>
+          <span className={`cart-count${badgeBump ? " bump" : ""}`}>{itemCount}</span>
         </Link>
         <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>
           {open ? <X size={22} /> : <Menu size={22} />}
