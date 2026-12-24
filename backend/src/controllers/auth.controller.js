@@ -226,7 +226,17 @@ export const googleCallbackController = async (req, res) => {
       });
     }
 
-    const accessToken = generateAccessToken(user);
+    const key = `user:${user._id}:tokenVersion`;
+    let tokenVersion = await redisClient.get(key);
+    if (tokenVersion === null) {
+      tokenVersion = "1";
+      await redisClient.set(key, tokenVersion);
+    }
+
+    const accessToken = generateAccessToken({
+      ...user.toObject(),
+      tokenVersion: Number(tokenVersion),
+    });
     const refreshToken = generateRefreshToken(user);
     console.log("REFRESH TOKEN:", refreshToken);
     await RefreshToken.create({
@@ -296,7 +306,17 @@ export const githubCallbackController = async (req, res) => {
       });
     }
 
-    const accessToken = generateAccessToken(user);
+    const key = `user:${user._id}:tokenVersion`;
+    let tokenVersion = await redisClient.get(key);
+    if (tokenVersion === null) {
+      tokenVersion = "1";
+      await redisClient.set(key, tokenVersion);
+    }
+
+    const accessToken = generateAccessToken({
+      ...user.toObject(),
+      tokenVersion: Number(tokenVersion),
+    });
     const refreshToken = generateRefreshToken(user);
 
     await RefreshToken.create({
