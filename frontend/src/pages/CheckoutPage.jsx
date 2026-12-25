@@ -67,7 +67,7 @@ export default function CheckoutPage() {
   const { notify } = useToast();
   const navigate = useNavigate();
   const [address, setAddress] = useState({ address: "", city: "", postalCode: "", country: "" });
-  const [paymentMethod, setPaymentMethod] = useState("COD");
+  const [paymentMethod, setPaymentMethod] = useState("Card");
   const [busy, setBusy] = useState(false);
   const [payment, setPayment] = useState(null);
   const stripeTheme = document.documentElement.dataset.theme === "dark" ? "night" : "stripe";
@@ -138,23 +138,29 @@ export default function CheckoutPage() {
               </div>
               <div className="checkout-step payment-step"><span>02</span><div><h2>Payment method</h2><p>Choose what works best for you.</p></div></div>
               <div className="payment-options">
-                <label className={`payment-option${paymentMethod === "COD" ? " payment-selected" : ""}`}>
-                  <input type="radio" name="payment" value="COD" checked={paymentMethod === "COD"} onChange={() => setPaymentMethod("COD")} />
-                  <span className="payment-icon">₹</span><span><strong>Cash on delivery</strong><small>Pay when your order arrives</small></span><span className="radio-dot" />
-                </label>
-                <label className={`payment-option${paymentMethod === "Card" ? " payment-selected" : ""}`}>
-                  <input type="radio" name="payment" value="Card" checked={paymentMethod === "Card"} onChange={() => setPaymentMethod("Card")} />
+                <div className="payment-option payment-selected">
                   <span className="payment-icon"><CreditCard size={19} /></span><span><strong>Credit or debit card</strong><small>Secure payment powered by Stripe</small></span><span className="radio-dot" />
-                </label>
+                </div>
               </div>
               {paymentMethod === "Card" && !stripeKey && <p className="inline-notice">Add your Stripe publishable key to enable card checkout. Cash on delivery is available meanwhile.</p>}
-              <button className="button button-dark button-wide checkout-submit" disabled={busy}>{busy ? "Placing your order…" : paymentMethod === "COD" ? "Place order" : "Continue to payment"}<ArrowRight size={16} /></button>
+              <button className="button button-dark button-wide checkout-submit" disabled={busy}>{busy ? "Placing your order…" : "Continue to payment"}<ArrowRight size={16} /></button>
             </form>
           )}
         </section>
         <aside className="order-summary checkout-summary">
           <p className="summary-label">Just for you</p><h2>Your order</h2>
-          <div className="mini-order-list">{items.map(({ product, quantity }, index) => <div className="mini-order-item" key={product._id}><img src={productImage(product, index)} alt="" /><span>{product.name}<small>Qty {quantity}</small></span><strong>${(product.price * quantity).toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong></div>)}</div>
+          <div className="mini-order-list">{items.map(({ product, quantity }, index) => {
+            const price = Number(product?.price);
+            const safePrice = Number.isFinite(price) ? price : 0;
+            const safeQuantity = Math.max(1, Number(quantity) || 1);
+            return (
+              <div className="mini-order-item" key={product._id}>
+                <img src={productImage(product, index)} alt="" />
+                <span>{product.name}<small>Qty {safeQuantity}</small></span>
+                <strong>${(safePrice * safeQuantity).toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong>
+              </div>
+            );
+          })}</div>
           <div className="summary-row"><span>Subtotal</span><span>${subtotal.toLocaleString("en-US", { minimumFractionDigits: 2 })}</span></div>
           <div className="summary-row"><span>Shipping</span><span>{shipping === 0 ? "Complimentary" : `$${shipping.toLocaleString("en-US", { minimumFractionDigits: 2 })}`}</span></div>
           <div className="summary-total"><span>Total</span><strong>${total.toLocaleString("en-US", { minimumFractionDigits: 2 })}</strong></div>

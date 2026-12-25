@@ -45,7 +45,11 @@ export function CartProvider({ children }) {
   const removeItem = (id) => update(items.filter((item) => item.product._id !== id));
   const clearCart = () => update([]);
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => {
+    const price = Number(item.product?.price);
+    const quantity = Math.max(1, Number(item.quantity) || 1);
+    return sum + (Number.isFinite(price) ? price : 0) * quantity;
+  }, 0);
   const shipping = subtotal > 1000 || subtotal === 0 ? 0 : 150;
   const value = useMemo(
     () => ({ items, itemCount, subtotal, shipping, total: subtotal + shipping, addItem, setQuantity, removeItem, clearCart }),
